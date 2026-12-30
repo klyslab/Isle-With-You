@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isle with You</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="replies.css">
+    <link rel="stylesheet" href="firefly.css">
+    <link rel="stylesheet" href="chalkboard.css">
+    <link rel="stylesheet" href="bottle.css">
+</head>
+<body>
+
+    <section id="pier" class="scene active">
+        <h1>Isle with You</h1>
+        <p>A little island between you, me and us.</p>
+        <button onclick="enterIsland()">
+            Enter the Island
+        </button>
+    </section>
+
+<section id="island" class="scene">
+    <div id="island-world">
+
+    <!-- Background layers -->
+    <img id="sky" src="assets/backgrounds/day_sky.png">
+
+    <img
+        id="island-ground"
+        src="assets/backgrounds/day_is.png"
+        alt="Island ground"
+    >
+
+    <!-- Illustrations -->
+    <img
+    id="tree"
+    src="assets/illustrations/tree.png"
+    alt="Tree"
+    onclick="openLetters(event)" 
+>
+
+    <img
+        id="day_house"
+        src="assets/illustrations/day_house.png"
+        alt="House"
+        onclick="openGuidebook(event)"
+    >
+
+    <img
+        id="glass_bottle"
+        src="assets/illustrations/glass_bottle.png"
+        alt="Bottle"
+        onclick="openBottlePage(event)"
+    >
+
+    <img
+        id="sunflower"
+        src="assets/illustrations/sunflower.png"
+        alt="Sunflower"
+        onclick="toggleDayNight()"
+    >
+
+    <img
+    id="letter_leaves"
+    src="assets/illustrations/letter.png"
+    alt="Letter Leaves"
+    onclick="openLetterPage()"
+    >
+
+    <img
+    id="replies_leaves"
+    src="assets/illustrations/replies.png"
+    alt="Replies Leaves"
+    onclick="openRepliesPage()"
+    >
+   
+</div>
+</section>
+
+<!-- Firefly Corner: paste this whole block into index.html,
+     right AFTER the closing </section> of id="pop_up-page"
+     and BEFORE <section id="genially-page" class="scene"> -->
+
+<section id="support-page" class="scene">
+    <div class="ff-stage">
+
+        <!-- Ko-fi button at the top right -->
+        <div class="ff-kofi">
+            <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
+            <script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#b1c2e0', 'S4E627E8UT');kofiwidget2.draw();</script>
+        </div>
+
+        <!-- All fireflies float in here -->
+        <div id="ff-fireflies" class="ff-fireflies" aria-label="Fireflies with messages"></div>
+
+        <div class="ff-center">
+            <h1>Firefly Corner</h1>
+            <p class="ff-subtitle">Leave a kind word. It becomes a little firefly that stays on the island.</p>
+
+            <button id="ff-open-write" class="ff-btn" type="button">Write something</button>
+
+            <button class="back-button" type="button" onclick="backToIsland()">
+                ← Back to Island
+            </button>
+        </div>
+
+        <!-- Write a message -->
+        <div id="ff-write-modal" class="ff-modal ff-hidden" role="dialog" aria-modal="true" aria-labelledby="ff-write-title">
+            <div class="ff-card">
+                <h2 id="ff-write-title">Write something</h2>
+                <textarea id="ff-input" maxlength="250" rows="5" placeholder="Write a few kind words..."></textarea>
+                <div class="ff-counter"><span id="ff-count">0</span> / 250</div>
+                <p class="ff-note">
+                    Messages are public and anonymous, and your firefly stays on the island.
+                    Please don't write names, phone numbers, addresses or links.
+                </p>
+                <div class="ff-buttons">
+                    <button id="ff-cancel" class="ff-ghost" type="button">Cancel</button>
+                    <button id="ff-send" class="ff-btn" type="button">Send a firefly</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Read a message -->
+        <div id="ff-read-modal" class="ff-modal ff-hidden" role="dialog" aria-modal="true" aria-label="Firefly message">
+            <div class="ff-card">
+                <p id="ff-read-text" class="ff-read-text"></p>
+                <div class="ff-buttons">
+                    <button id="ff-close-read" class="ff-ghost" type="button">Close</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Chalkboard (opens from the rainbow) -->
+<section id="chalkboard-page" class="scene">
+
+    <!-- Scrolls sideways on phones, like the island -->
+    <div class="cb-scroll">
+
+        <!-- The board: one 16:9 stage that scales as a single unit -->
+        <div class="cb-stage">
+
+            <!-- Layer 1: the background illustration (no editable text in it) -->
+            <img class="cb-art" src="assets/backgrounds/chalkboard.png"
+                 alt="A classroom chalkboard" draggable="false">
+
+            <!-- Layer 2: live, editable text on top of the art -->
+            <div class="cb-text">
+
+                <!-- Fills in automatically from the visitor's device (chalkboard.js) -->
+                <p class="cb-date" id="cb-date"></p>
+
+                <h1 class="cb-title" data-zh="歡迎來到 Isle With You">Welcome to Isle With You</h1>
+                <p class="cb-welcome" data-zh="你我之間, 屬於我們的小島。">A little island between you, me and us.</p>
+
+                <div class="cb-homework">
+                    <h2 class="cb-homework-title" data-zh="今日功課">Today's Homework</h2>
+                    <ul class="cb-list">
+                        <li data-lang="en"><span class="cb-box" aria-hidden="true">☐</span> Remember to eat your meals</li>
+                        <li data-lang="zh"><span class="cb-box" aria-hidden="true">☐</span> 記得食飯</li>
+                        <li data-lang="en"><span class="cb-box" aria-hidden="true">☐</span> Remember to drink more water</li>
+                        <li data-lang="zh"><span class="cb-box" aria-hidden="true">☐</span> 記得飲多啲水</li>
+                        <li data-lang="en"><span class="cb-box" aria-hidden="true">☐</span> Remember to rest </li>
+                        <li data-lang="zh"><span class="cb-box" aria-hidden="true">☐</span> 記得要休息</li>
+                        <li data-lang="en"><span class="cb-box" aria-hidden="true">☐</span> Remember to shit </li>
+                        <li data-lang="zh"><span class="cb-box" aria-hidden="true">☐</span> 記得屙屎💩 </li>
+                        <li data-lang="en"><span class="cb-box" aria-hidden="true">☐</span> Take good care of yourself</li>
+                        <li data-lang="zh"><span class="cb-box" aria-hidden="true">☐</span> 好好照顧自己</li>
+                    </ul>
+                </div>
+
+                <!-- Updates: filled from chalkboard-content.js. Scrolls up and down if there are many. -->
+                <div class="cb-updates" id="cb-updates" hidden>
+                    <h2 class="cb-updates-title" data-zh="最新消息">Updates</h2>
+                    <div class="cb-updates-list" id="cb-updates-list"></div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Old-letter pop-up for an update (fixed to the screen, so it never moves when the board is swiped) -->
+    <div class="cb-overlay" id="cb-letter-overlay" hidden>
+        <div class="cb-letter" role="dialog" aria-modal="true" aria-labelledby="cb-letter-title">
+            <button class="cb-letter-close" id="cb-letter-close" type="button" aria-label="Close letter">×</button>
+            <div class="cb-letter-scroll">
+                <p class="cb-letter-date" id="cb-letter-date"></p>
+                <p class="cb-letter-greeting">Dear Islanders,</p>
+                <h2 class="cb-letter-title" id="cb-letter-title"></h2>
+                <div class="cb-letter-body" id="cb-letter-body"></div>
+                <p class="cb-letter-sign">With care,<br>The Isle Keeper ૮꒰˵• ﻌ •˵꒱ა</p>
+            </div>
+            <span class="cb-seal" aria-hidden="true"></span>
+        </div>
+    </div>
+
+    <button class="back-button cb-back" type="button" onclick="backToIsland()">
+        ← Back to Island
+    </button>
+</section>
+
+<section id="genially-page" class="scene">
+
+    <button class="back-button" onclick="backToIsland()">
+            ← Back to Island
+        </button>
+
+        <div class="genially-container">
+        <iframe
+            title="Isle with you"
+            src="https://view.genially.com/688e1a2430d30a66fad542d3"
+            allowfullscreen="true"
+            scrolling="yes">
+        </iframe>
+    </div>
+    
+</section>
+
+    <!-- Letter Page -->
+<section id="letter-page" class="scene">
+    <button class="info-button" type="button" aria-label="Privacy information" onclick="openPrivacy()">i</button>
+    <button class="report-button" type="button" aria-label="Report this" onclick="openContact()">⚑ Report</button>
+
+    <div class="letter-container">
+
+        <h1>Letter Corner</h1>
+        <p>A little place for words to find their way.</p>
+
+        <button id="add-letter" onclick="openWritePage()">
+            + Add Letters
+        </button>
+        
+        <button id="pickup-letter" type="button">
+        Pick up a letter
+        </button>
+
+        <button class="back-button" onclick="backToIsland()">
+            ← Back to Island
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Write a Letter Page -->
+<section id="write-page" class="scene">
+
+    <div class="letter-container">
+
+        <h1>Write a Letter</h1>
+
+        <p class="letter-subtitle">
+            A space for your thoughts.
+        </p>
+
+        <div class="letter-paper">
+            <button id="add-sticker" onclick="openStickerWall()">
+    + Add Sticker
+</button>
+
+            <p class="letter-greeting">Dear Islander,</p>
+
+            <textarea
+                id="letter-content"
+                placeholder="Write whatever is on your mind today..."
+            ></textarea>
+           
+            <div id="letter-stickers"></div>
+
+            <p class="letter-signature">
+                With care,<br>
+                Islander
+            </p>
+
+        </div>
+    <button id="preview-letter" onclick="openLetterPreview()">
+    Preview Letter
+</button>
+
+        <button id="send-letter">Send Letter</button>
+
+        <button class="back-button" onclick="backToIsland()">
+            ← Back to Island
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Letter sent: keep your Letter ID -->
+<section id="letter-sent-page" class="scene">
+    <div class="letter-container">
+
+        <h1>Your letter is on its way</h1>
+        <p class="letter-subtitle">It's drifting across the island to find someone.</p>
+
+        <div class="id-card">
+            <p class="id-label">Your Letter ID</p>
+            <p id="letter-id-value" class="id-value">----</p>
+            <button id="copy-letter-id" type="button">Copy ID</button>
+        </div>
+
+        <p class="id-note">
+            Please keep this ID safe. It is the only way to read the reply.
+            We don't have your email, so we can't find it for you.
+        </p>
+        <p id="letter-id-saved" class="id-note"></p>
+
+        <button id="write-another" type="button" onclick="openWritePage()">Write another letter</button>
+
+        <button class="back-button" onclick="backToIsland()">
+            ← Back to Island
+        </button>
+
+    </div>
+</section>
+
+<!-- Pick up a letter: read it -->
+<section id="pickup-page" class="scene">
+    <div class="letter-container">
+
+        <h1>A letter found you</h1>
+        <p id="pickup-meta" class="letter-subtitle"></p>
+
+        <div id="pickup-paper" class="letter-paper">
+            <p class="letter-greeting">Dear Islander,</p>
+
+            <div id="pickup-content"></div>
+
+            <div id="pickup-stickers"></div>
+
+            <p class="letter-signature">
+                With care,<br>
+                Islander
+            </p>
+        </div>
+
+        <p id="pickup-hold" class="hold-note"></p>
+
+        <button id="start-reply" type="button">Write a reply</button>
+
+        <button class="back-button" onclick="showScene('letter-page')">
+            ← Back to Letter Corner
+        </button>
+
+    </div>
+</section>
+
+<!-- Write a reply -->
+<section id="reply-page" class="scene">
+    <div class="letter-container">
+
+        <h1>Write a Reply</h1>
+        <p class="letter-subtitle">A few kind words can mean a lot.</p>
+
+        <div class="letter-paper">
+            <button id="add-reply-sticker" type="button" onclick="openStickerWall('reply')">
+                + Add Sticker
+            </button>
+
+            <p class="letter-greeting">Dear Islander,</p>
+
+            <textarea
+                id="reply-content"
+                placeholder="Write back, gently..."
+            ></textarea>
+
+            <div id="reply-stickers"></div>
+
+            <p class="letter-signature">
+                With care,<br>
+                Islander
+            </p>
+        </div>
+
+        <button id="send-reply" type="button">Send Reply</button>
+
+        <button class="back-button" onclick="showScene('pickup-page')">
+            ← Back to the letter
+        </button>
+
+    </div>
+</section>
+
+<!-- Reply sent: your Reply ID -->
+<section id="reply-sent-page" class="scene">
+    <div class="letter-container">
+
+        <h1>Your reply is on its way</h1>
+        <p class="letter-subtitle">Thank you for being kind to Islander today.</p>
+
+        <div class="id-card">
+            <p class="id-label">Your Reply ID</p>
+            <p id="reply-id-value" class="id-value">----</p>
+            <button id="copy-reply-id" type="button">Copy ID</button>
+        </div>
+
+        <p class="id-note">
+            This ID lets you find your reply again later in "Replies to Islander".
+            Your reply has already been delivered, so you don't have to keep it.
+        </p>
+        <p id="reply-id-saved" class="id-note"></p>
+
+        <button class="back-button" onclick="backToIsland()">
+            ← Back to Island
+        </button>
+
+    </div>
+</section>
+<!-- Replies Leaves: the two new leaves -->
+<section id="replies-page" class="scene">
+    <button class="info-button" type="button" aria-label="Privacy information" onclick="openPrivacy()">i</button>
+    <button class="report-button" type="button" aria-label="Report this" onclick="openContact()">⚑ Report</button>
+    <div class="letter-container">
+
+        <h1>Replies Leaves</h1>
+        <p class="letter-subtitle">A few kind words can mean a lot.<br>Please send your reply within 60 minutes.</p>
+
+        <div class="leaf-row">
+
+    <button id="leaf-from" class="leaf-button" type="button">
+        <span class="leaf-art">
+            Replies from Islanders
+            <span id="from-star" class="leaf-star" hidden aria-label="You have unread replies">★</span>
+        </span>
+    </button>
+
+    <button id="leaf-to" class="leaf-button" type="button">
+        <span class="leaf-art">
+            Replies to Islanders
+        </span>
+    </button>
+
+</div>
+
+        <button class="back-button" onclick="backToIsland()">
+            ← Back to Island
+        </button>
+
+    </div>
+</section>
+
+<!-- Replies from Someone: replies to the letters you sent -->
+<section id="incoming-page" class="scene">
+    <div class="letter-container">
+
+        <h1>Replies from Islander</h1>
+        <p class="letter-subtitle">Words that came back to you.</p>
+
+        <div id="incoming-list" class="reply-list"></div>
+
+        <p id="incoming-status" class="list-status" role="status"></p>
+
+        <div class="add-id-box">
+            <p class="add-id-label">Have a Letter ID from another device?</p>
+            <div class="add-id-row">
+                <input id="incoming-add-id" type="text" placeholder="K7Q2-9XMD-4WPF"
+                       autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">
+                <button id="incoming-add" type="button">Add</button>
+            </div>
+        </div>
+
+        <button class="back-button" onclick="openRepliesPage()">
+            ← Back to Replies Leaves
+        </button>
+
+    </div>
+</section>
+
+<!-- Replies to Someone: replies you sent -->
+<section id="outgoing-page" class="scene">
+    <div class="letter-container">
+
+        <h1>Replies to Islander</h1>
+        <p class="letter-subtitle">Kind words you've sent.</p>
+
+        <div id="outgoing-list" class="reply-list"></div>
+
+        <p id="outgoing-status" class="list-status" role="status"></p>
+
+        <div class="add-id-box">
+            <p class="add-id-label">Have a Reply ID from another device?</p>
+            <div class="add-id-row">
+                <input id="outgoing-add-id" type="text" placeholder="K7Q2-9XMD-4WPF"
+                       autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">
+                <button id="outgoing-add" type="button">Add</button>
+            </div>
+        </div>
+
+        <button class="back-button" onclick="openRepliesPage()">
+            ← Back to Replies Leaves
+        </button>
+
+    </div>
+</section>
+
+<!-- A letter and its reply, side by side -->
+<section id="thread-page" class="scene">
+    <div class="letter-container">
+
+        <h1 id="thread-title"></h1>
+        <p id="thread-sub" class="letter-subtitle"></p>
+
+        <p id="thread-first-label" class="paper-label"></p>
+        <div class="letter-paper thread-paper">
+            <p class="letter-greeting">Dear Islander,</p>
+            <div id="thread-first-content" class="read-content"></div>
+            <div id="thread-first-stickers" class="read-stickers"></div>
+            <p id="thread-first-sign" class="letter-signature sign-text"></p>
+        </div>
+
+        <p id="thread-second-label" class="paper-label"></p>
+        <div class="letter-paper thread-paper">
+            <p class="letter-greeting">Dear Islander,</p>
+            <div id="thread-second-content" class="read-content"></div>
+            <div id="thread-second-stickers" class="read-stickers"></div>
+            <p id="thread-second-sign" class="letter-signature sign-text"></p>
+        </div>
+
+        <p id="thread-note" class="hold-note"></p>
+
+        <button id="thread-copy" type="button">Copy reply</button>
+
+        <button id="thread-back" class="back-button" type="button">
+            ← Back
+        </button>
+
+    </div>
+</section>
+<section id="preview-page" class="scene">
+    <div class="letter-container">
+        <h1>Your Letter</h1>
+        <p>A piece of your heart.</p>
+
+        <div id="preview-paper" class="letter-paper">
+            <p id="preview-greeting">Dear Islander,</p>
+
+            <div id="preview-content"></div>
+
+            <div id="preview-stickers"></div>
+
+            <p class="letter-signature">
+                With care,<br>
+                Islander
+            </p>
+        </div>
+
+        <button onclick="backToEdit()">Back to Edit</button>
+    </div>
+</section>
+
+<section id="sticker-page" class="scene">
+    <div class="sticker-container">
+        <h1>Sticker Wall</h1>
+        <p>Pick a sticker for your letter (⁠≧⁠▽⁠≦⁠)</p>
+
+        <button onclick="closeStickerWall()">← Back to Letter</button>
+
+        <div id="sticker-wall">
+
+    <img
+    src="https://media.giphy.com/media/A6rQs1LuEYRsOYGtRU/giphy.gif"
+    class="sticker-option"
+    alt="Heart"
+    onclick="addStickerToLetter(this.src)"
+>
+    <img
+    src="https://media.giphy.com/media/ysE3dOXxJdhvK7z6vC/giphy.gif"
+    class="sticker-option"
+    alt="Four leaves"
+    onclick="addStickerToLetter(this.src)"
+>
+    <img
+    src="https://media.giphy.com/media/Pkl4gaW7ZLvLNKl8Hb/giphy.gif"
+    class="sticker-option"
+    alt="Dinosaur"
+    onclick="addStickerToLetter(this.src)"
+>
+    <img
+    src="https://media.giphy.com/media/TYIBVkg579oxHUzCFG/giphy.gif"
+    class="sticker-option"
+    alt="Strawberry"
+    onclick="addStickerToLetter(this.src)"
+>
+    <img
+    src="https://media.giphy.com/media/lJtzeyJCf9sDB5MhJs/giphy.gif"
+    class="sticker-option"
+    alt="Chill Day"
+    onclick="addStickerToLetter(this.src)"
+>
+    <img
+    src="https://media.giphy.com/media/MPru0TPbixAKECqlwT/giphy.gif"
+    class="sticker-option"
+    alt="ice cream"
+    onclick="addStickerToLetter(this.src)"
+>
+
+</div>
+    </div>
+</section>
+
+<section id="information-page" class="scene">
+
+    <div class="guidebook-container">
+
+        
+<div class="guidebook-page coverflow">
+
+    <img id="prev-guidebook-image"
+         class="cover-card side-card left-card"
+         alt="Previous guidebook page">
+
+    <img id="guidebook-image"
+         class="cover-card center-card"
+         src="assets/information/page-1.png"
+         alt="Isle with You Information Guide">
+
+    <img id="next-guidebook-image"
+         class="cover-card side-card right-card"
+         alt="Next guidebook page">
+
+</div>
+
+        <div class="guidebook-navigation">
+            <button id="back-to-island" onclick="backToIsland()">
+                ← Back to Island
+            </button>
+            <button id="magnifier-toggle" onclick="toggleMagnifier()">🔍︎⎚-⎚</button>
+            <div id="magnifier-lens"></div>
+           
+            <button id="language-toggle" onclick="toggleGuidebookLanguage()">中文</button>
+            
+            <button id="previous-page" onclick="previousPage()">
+                ← Previous
+            </button>
+
+            <span id="page-number">1 / 8</span>
+
+            <button id="next-page" onclick="nextPage()">
+                Next →
+            </button>
+
+            <button id="start-exploring" onclick="backToIsland()" hidden>
+            Start Exploring 
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="site-footer">
+    © 2026 Isle with You. All rights reserved.
+    <br>
+    Created by the Isle Keeper ૮꒰˵• ﻌ •˵꒱ა
+</footer>
+
+<dialog id="privacy-dialog" class="privacy-dialog">
+    <h2>About your privacy</h2>
+    <p>No account, email or name is needed.</p>
+    <p>When you send a letter or a reply, you get a private ID. Keep it safe: it is the only way back to your letter or reply, and the Isle Keeper cannot recover it for you.</p>
+    <p>Your letter goes anonymously to one random reader. If nobody replies within 24 hours, it goes to the Isle Keeper, who replies within the next 24 hours.</p>
+    <p>Please don't share personal details such as your real name, address or phone number.</p>
+    <p>The Isle Keeper can technically read letters stored on the island, but cannot see who wrote them.</p>
+    <p>A letter and its reply are deleted 60 days after the writer first opens the reply. Unread replies are kept until opened.</p>
+    <button type="button" class="privacy-close" onclick="closePrivacy()">Close</button>
+</dialog>
+
+<script>
+function openPrivacy() {
+    const d = document.getElementById("privacy-dialog");
+    if (d.showModal) { d.showModal(); } else { d.setAttribute("open", ""); }
+    d.scrollTop = 0;
+}
+function closePrivacy() {
+    const d = document.getElementById("privacy-dialog");
+    if (d.close) { d.close(); } else { d.removeAttribute("open"); }
+}
+</script>
+
+<!-- Firefly Corner privacy: paste this block into index.html,
+     right AFTER the existing <dialog id="privacy-dialog"> ... </dialog> block. -->
+
+<dialog id="firefly-privacy-dialog" class="privacy-dialog">
+    <h2>About your privacy</h2>
+    <p>No account, email or name is needed to leave a firefly.</p>
+    <p>Your message is anonymous. After the Isle Keeper has read it, it becomes a public firefly that anyone can open, and it stays on the island. You can't edit or take it back later, because the island doesn't know who wrote it.</p>
+    <p>Please don't share personal details such as your real name, address, phone number or links. If something unsafe appears, the Isle Keeper may hide it.</p>
+    <p>To stop spam, the island keeps a scrambled code based on your internet connection and uses it only to limit how often messages can be sent. It is not shown to anyone.</p>
+    <p>The Isle Keeper can technically read messages stored on the island, but cannot see who wrote them.</p>
+    <p>The Ko-fi button is optional and comes from Ko-fi, a separate website with its own privacy policy. Supporting changes nothing about your firefly.</p>
+</dialog>
+
+<script src="supabase-config.js"></script>
+<script src="script.js"></script>
+<script src="replies.js"></script>
+<script src="firefly.js"></script>
+<script src="chalkboard-content.js"></script>
+<script src="chalkboard.js"></script>
+<script src="bottle.js"></script>
+</body>
+</html>

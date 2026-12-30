@@ -1,0 +1,533 @@
+@import url('https://fonts.googleapis.com/css2?family=Cabin+Sketch&family=Chewy&family=Comic+Relief:wght@700&family=Coming+Soon&family=LXGW+WenKai+TC&display=swap');
+/* ===== Chalkboard feature (opens from the rainbow) ===== */
+
+/* Rainbow on the island: upper left of the sky */
+#rainbow {
+    position: absolute;
+    width: 150px;
+    height: auto;
+    top: 5%;
+    left: 5%;
+    cursor: pointer;
+    z-index: 4;
+    rotate: -7.5deg;
+}
+
+/* ---------- Chalkboard scene ---------- */
+
+#chalkboard-page {
+    /* same colour as the wall in the board image, so the edges blend */
+    background-color: #DBBE98;
+
+    /* space kept for the Back button and the site footer */
+    --cb-reserved: 96px;
+}
+
+/* The row that holds the board. It scrolls sideways on phones. */
+#chalkboard-page .cb-scroll {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+#chalkboard-page .cb-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* The board: always 16:9, so text placed in % never drifts.
+   Desktop: as large as fits the window without scrolling.
+   margin:auto centres it when it is narrower than the window. */
+#chalkboard-page .cb-stage {
+    position: relative;
+    flex: none;
+    margin: auto;
+    aspect-ratio: 16 / 9;
+    width: min(100%, calc((100vh - var(--cb-reserved)) * 16 / 9));
+    width: min(100%, calc((100dvh - var(--cb-reserved)) * 16 / 9));
+
+    /* lets text inside size itself from the board width (cqw units) */
+    container-type: inline-size;
+}
+
+#chalkboard-page .cb-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    -webkit-user-select: none;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Text layer sits exactly on top of the art.
+   Every size and position below is in cqw (1cqw = 1% of the board width),
+   so the text scales together with the board and never drifts. */
+#chalkboard-page .cb-text {
+    position: absolute;
+    inset: 0;
+    color: #F3F0E6;
+    font-family: "Cabin Sketch", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    text-align: left;
+     /* soft chalk glow */
+    text-shadow: 0 0 0.35cqw rgba(255, 255, 255, 0.35),
+                 0.04cqw 0.04cqw 0 rgba(255, 255, 255, 0.25);
+}
+
+/* The rest of the site styles h1 / p globally; reset that inside the board */
+#chalkboard-page .cb-text h1,
+#chalkboard-page .cb-text h2,
+#chalkboard-page .cb-text p,
+#chalkboard-page .cb-text ul {
+    margin: 0;
+    padding: 0;
+    font-family: "Cabin Sketch", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    list-style: none;
+    color: #F3F0E6;
+    text-shadow: #F3F0E6;
+}
+
+#chalkboard-page .cb-date {
+    position: absolute;
+    right: 8.6cqw;
+    top: 7.2cqw;
+    font-size: 20px;
+    line-height: 1.2;
+    white-space: pre-line;
+}
+
+#chalkboard-page .cb-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 75px;
+    text-align: center;
+    font-size: 25px;
+    line-height: 1;
+    white-space: nowrap;
+    color: #F3F0E6;
+}
+
+#chalkboard-page .cb-welcome {
+    position: absolute;
+    left: 50%;
+    top: 105px;
+    width: 56cqw;
+    transform: translateX(-50%);
+    text-align: center;
+    font-size: 25px;
+    line-height: 1.2;
+}
+
+#chalkboard-page .cb-homework {
+    position: absolute;
+    left: 8.6cqw;
+    top: 20cqw;
+}
+
+#chalkboard-page .cb-homework-title {
+    font-size: 18px;
+    line-height: 1.2;
+    margin-bottom: 0.8cqw;
+    white-space: nowrap;
+    text-decoration: underline;
+}
+
+#chalkboard-page .cb-list li {
+    font-size: 20px;
+    line-height: 1.45;
+    white-space: nowrap;
+}
+
+#chalkboard-page .cb-box {
+    display: inline-block;
+    margin-right: 0.7cqw;
+}
+
+#chalkboard-page .cb-back {
+    flex: none;
+    margin: 12px auto 55px;
+    background: #f0e3cb;
+    color: #665F59;
+    border-radius: 4px;
+    z-index: 5;
+}
+
+/* Phones: the board fills the screen height and is wider than the
+   screen, so visitors swipe left and right, like on the island. */
+@media (max-width: 800px) {
+    #chalkboard-page .cb-stage {
+        width: calc((100vh - var(--cb-reserved)) * 16 / 9);
+        width: calc((100dvh - var(--cb-reserved)) * 16 / 9);
+    }
+}
+/* ---------- Updates list (middle of the board) ---------- */
+
+#chalkboard-page .cb-updates {
+    position: absolute;
+   left: 37cqw;     /* how far from the left edge of the board */
+    top: 155px;    /* how far from the top */
+    width: 28cqw;  /* how wide the box is */
+    height: 25cqw;
+    padding: 1.1cqw 1.4cqw 1.2cqw;
+    display: flex;
+    flex-direction: column;
+    /* hand-drawn chalk frame */
+    border: 0.22cqw solid rgba(243, 240, 230, 0.55);
+    border-radius: 1.2cqw 0.8cqw 1.1cqw 0.9cqw / 0.9cqw 1.2cqw 0.8cqw 1.1cqw;
+}
+
+#chalkboard-page .cb-updates[hidden] {
+    display: none;
+}
+
+#chalkboard-page .cb-updates-title {
+    flex: none;
+    font-size: 1.8cqw;
+    line-height: 1.2;
+    margin-bottom: 0.6cqw;
+    white-space: nowrap;
+    color: #F3F0E6;
+}
+
+/* The part that scrolls up and down */
+#chalkboard-page .cb-updates-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(243, 240, 230, 0.55) transparent;
+    padding-right: 0.5cqw;
+}
+
+#chalkboard-page .cb-updates-list::-webkit-scrollbar {
+    width: 0.5cqw;
+}
+
+#chalkboard-page .cb-updates-list::-webkit-scrollbar-thumb {
+    background: rgba(243, 240, 230, 0.55);
+    border-radius: 1cqw;
+}
+
+/* One update line. "all: unset" clears the site-wide button style. */
+#chalkboard-page .cb-update {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    align-items: baseline;
+    gap: 0.9cqw;
+    width: 100%;
+    padding: 0.55cqw 0.2cqw;
+    border-bottom: 0.15cqw dashed rgba(243, 240, 230, 0.3);
+    color: #F3F0E6;
+    font-family: "Cabin Sketch", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    cursor: pointer;
+}
+
+#chalkboard-page .cb-update:hover .cb-update-title,
+#chalkboard-page .cb-update:focus-visible .cb-update-title {
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-underline-offset: 0.3cqw;
+}
+
+#chalkboard-page .cb-update:focus-visible {
+    outline: 0.2cqw solid rgba(243, 240, 230, 0.8);
+    outline-offset: 0.1cqw;
+}
+
+#chalkboard-page .cb-update-date {
+    flex: none;
+    font-size: 1.25cqw;
+    opacity: 0.7;
+    white-space: nowrap;
+}
+
+#chalkboard-page .cb-update-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#chalkboard-page .cb-update-icon {
+    flex: none;
+    opacity: 0.8;
+}
+
+/* ---------- Old-letter pop-up ---------- */
+
+/* Covers the whole screen (not the board), so it stays put when the board is swiped */
+#chalkboard-page .cb-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(35, 24, 12, 0.6);
+}
+
+#chalkboard-page .cb-overlay[hidden] {
+    display: none;
+}
+
+#chalkboard-page .cb-letter {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 560px);
+    max-height: min(84vh, 680px);
+    transform: rotate(-0.7deg);
+    border-radius: 4px 10px 5px 12px / 9px 5px 11px 4px;
+    color: #4a3524;
+    font-family: "Coming Soon", "Comic Sans MS", cursive;
+    text-align: left;
+    /* aged paper: light centre, darker stained corners */
+    background:
+        radial-gradient(ellipse at 18% 12%, rgba(255, 248, 222, 0.95), transparent 55%),
+        radial-gradient(circle at 88% 92%, rgba(168, 118, 58, 0.30), transparent 45%),
+        radial-gradient(circle at 8% 84%, rgba(140, 95, 45, 0.20), transparent 32%),
+        linear-gradient(#f3e7c8, #e7d4a6);
+    box-shadow:
+        inset 0 0 70px rgba(120, 80, 30, 0.45),
+        inset 0 0 14px rgba(90, 55, 20, 0.5),
+        0 22px 44px rgba(0, 0, 0, 0.5);
+    animation: cbUnfold 0.45s ease-out both;
+}
+
+/* faint fold lines, like a letter kept folded in thirds */
+#chalkboard-page .cb-letter::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        linear-gradient(to bottom,
+            transparent 33%, rgba(90, 55, 20, 0.13) 33.3%, rgba(255, 248, 222, 0.25) 33.8%, transparent 34.4%,
+            transparent 66%, rgba(90, 55, 20, 0.13) 66.3%, rgba(255, 248, 222, 0.25) 66.8%, transparent 67.4%);
+}
+
+@keyframes cbUnfold {
+    from { opacity: 0; transform: translateY(28px) rotate(-0.7deg) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) rotate(-0.7deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #chalkboard-page .cb-letter { animation: none; }
+}
+
+/* The letter text scrolls inside the paper if it is long */
+#chalkboard-page .cb-letter-scroll {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 40px;   /* keeps the close button clear of the scrolling text */
+    padding: 4px clamp(24px, 6vw, 46px) clamp(34px, 7vw, 54px);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(110, 75, 35, 0.45) transparent;
+}
+
+#chalkboard-page :where(.cb-letter p, .cb-letter h2) {
+    margin: 0;
+    color: inherit;
+    font-weight: 400;
+}
+
+#chalkboard-page .cb-letter-date {
+    text-align: right;
+    font-size: clamp(12px, 3.2vw, 14px);
+    opacity: 0.75;
+    margin-bottom: 14px;
+}
+
+#chalkboard-page .cb-letter-greeting {
+    font-size: clamp(15px, 4vw, 18px);
+    margin-bottom: 12px;
+}
+
+#chalkboard-page .cb-letter-title {
+    font-size: clamp(19px, 5.2vw, 24px);
+    line-height: 1.25;
+    margin-bottom: 14px;
+}
+
+#chalkboard-page .cb-letter-body p {
+    font-size: clamp(14px, 3.8vw, 17px);
+    line-height: 1.85;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+#chalkboard-page .cb-letter-sign {
+    margin-top: 22px;
+    font-size: clamp(14px, 3.8vw, 16px);
+    line-height: 1.8;
+}
+
+/* Close button: a small ink cross on the paper corner */
+#chalkboard-page .cb-letter-close {
+    all: unset;
+    box-sizing: border-box;
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #6b4a2a;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#chalkboard-page .cb-letter-close:hover,
+#chalkboard-page .cb-letter-close:focus-visible {
+    background: rgba(110, 75, 35, 0.15);
+    outline: none;
+}
+
+#chalkboard-page .cb-updates-missing {
+    font-size: 1.5cqw;
+    line-height: 1.4;
+    opacity: 0.8;
+}
+/* The updates frame glows like chalk dust */
+#chalkboard-page .cb-updates {
+    box-shadow: 0 0 0.5cqw rgba(243, 240, 230, 0.22),
+                inset 0 0 0.5cqw rgba(243, 240, 230, 0.12);
+}
+
+/* ---------- Phones: bigger, easier-to-read Updates ---------- */
+@media (max-width: 800px) {
+    #chalkboard-page .cb-updates {
+        /* same width as before, so the whole box fits on a phone screen */
+        padding: 1.2cqw 1.5cqw 1.3cqw;
+    }
+
+    #chalkboard-page .cb-updates-title {
+        font-size: 2.4cqw;
+        margin-bottom: 0.8cqw;
+    }
+
+    /* date on its own line above the title; long titles wrap instead of being cut off */
+    #chalkboard-page .cb-update {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        column-gap: 1cqw;
+        align-items: start;
+        padding: 0.9cqw 0.2cqw;
+        font-size: 2cqw;
+        line-height: 1.3;
+    }
+
+    #chalkboard-page .cb-update-date {
+        grid-column: 1 / -1;
+        font-size: 1.4cqw;
+    }
+
+    #chalkboard-page .cb-update-title {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+    }
+
+    #chalkboard-page .cb-update-icon {
+        align-self: center;
+        font-size: 2cqw;
+    }
+
+    /* the letter: a little larger to read on a small screen */
+    #chalkboard-page .cb-letter-body p {
+        font-size: clamp(16px, 4.5vw, 19px);
+    }
+    #chalkboard-page .cb-letter-greeting,
+    #chalkboard-page .cb-letter-sign {
+        font-size: clamp(16px, 4.4vw, 18px);
+    }
+    #chalkboard-page .cb-letter-title {
+        font-size: clamp(21px, 5.8vw, 26px);
+    }
+}
+/* ---------- Night mode: the rainbow dims when the sunflower switches to night ---------- */
+#rainbow {
+    transition: filter 0.8s ease, opacity 0.8s ease;
+}
+
+/* script.js changes the sky picture to night_sky.png; the CSS notices that. */
+#island:has(#sky[src*="night"]) #rainbow {
+    filter: brightness(0.7) saturate(0.8);
+    opacity: 0.85;
+}
+/* ============================================================
+   Chalkboard language switch (English / 中文)
+   Paste this at the very BOTTOM of chalkboard.css
+   ============================================================ */
+
+/* Lines tagged data-lang="en" / "zh" (the homework list) show only in their language */
+#chalkboard-page[data-lang="en"] [data-lang="zh"],
+#chalkboard-page[data-lang="zh"] [data-lang="en"] {
+    display: none;
+}
+
+/* Chinese characters: Cabin Sketch / Coming Soon have none, so Chinese falls back to LXGW WenKai TC */
+#chalkboard-page .cb-text,
+#chalkboard-page .cb-text h1,
+#chalkboard-page .cb-text h2,
+#chalkboard-page .cb-text p,
+#chalkboard-page .cb-text ul,
+#chalkboard-page .cb-update {
+    font-family: "Cabin Sketch", "LXGW WenKai TC", sans-serif;
+}
+#chalkboard-page .cb-letter,
+#chalkboard-page .cb-letter p,
+#chalkboard-page .cb-letter h2 {
+    font-family: "Coming Soon", "LXGW WenKai TC", "Comic Sans MS", cursive;
+}
+
+/* The language button: top right, stays put while the board is swiped */
+#chalkboard-page .cb-lang {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    z-index: 5;
+    padding: 7px 16px;
+    border: none;
+    border-radius: 999px;
+    font-family: "LXGW WenKai TC", "Comic Relief", sans-serif;
+    font-size: 15px;
+    color: #665F59;
+    background: #c1d4cd;            /* English mode: mint */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+}
+#chalkboard-page .cb-lang[data-current="zh"] {
+    background: #e9d9d4;            /* Chinese mode: blush */
+}
+#chalkboard-page .cb-lang:hover {
+    filter: brightness(1.05);
+}

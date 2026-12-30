@@ -1,0 +1,235 @@
+/* The Wishing Bottle: polaroid tiles, and the Contact page.
+   Everything is scoped to #bottle-page and #contact-page,
+   so it can't change your other pages. */
+
+/* ---------- The bottle page ---------- */
+
+#bottle-page {
+  /* Change these colours to match your island */
+  --bt-text: #665F59;
+  --bt-soft: #99918A;
+  --bt-frame: #FFFDF7;
+  --bt-picture: #EFE6D8;
+
+  background: #F7F3EA;                 /* same as Letter Corner */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  justify-content: flex-start;         /* auto margins below centre it when there is room */
+  padding: 36px 18px 64px;             /* room for the footer at the bottom */
+}
+
+#bottle-page .bottle-wrap {
+  width: 100%;
+  max-width: 860px;
+  margin: auto;
+  text-align: center;
+}
+
+#bottle-page h1 {
+  margin: 0 0 6px;
+  font-size: 32px;
+  font-weight: normal;
+  color: var(--bt-text);
+}
+
+#bottle-page .bottle-subtitle {
+  margin: 0 0 30px;
+  font-size: 16px;
+  color: var(--bt-soft);
+}
+
+/* 2 columns on a phone, 4 in a row on a laptop */
+#bottle-page .bottle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 26px 20px;
+  justify-items: center;
+}
+
+/* ---------- One polaroid ---------- */
+#bottle-page .polaroid {
+  width: 100%;
+  max-width: 200px;
+  margin: 0;                           /* clears the site-wide button margin */
+  padding: 10px 10px 0;
+  border: none;
+  border-radius: 3px;
+  background: var(--bt-frame);
+  color: var(--bt-text);
+  font-family: "Coming Soon", cursive;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(60, 40, 20, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* A little tilt on each one */
+#bottle-page .polaroid:nth-child(4n + 1) { transform: rotate(-2.5deg); }
+#bottle-page .polaroid:nth-child(4n + 2) { transform: rotate(2deg); }
+#bottle-page .polaroid:nth-child(4n + 3) { transform: rotate(1.5deg); }
+#bottle-page .polaroid:nth-child(4n + 4) { transform: rotate(-1.5deg); }
+
+#bottle-page .polaroid:hover,
+#bottle-page .polaroid:focus-visible {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 10px 22px rgba(60, 40, 20, 0.22);
+  outline: none;
+}
+
+#bottle-page .polaroid-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 8%;
+  background: var(--bt-picture);
+  overflow: hidden;
+}
+
+#bottle-page .polaroid-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;                 /* keeps your drawing's real shape */
+  display: block;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#bottle-page .polaroid-title {
+  display: block;
+  padding: 14px 4px 16px;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+#bottle-page .bottle-status {
+  min-height: 1.2em;
+  margin: 24px 0 0;
+  font-size: 14px;
+  color: var(--bt-soft);
+}
+
+#bottle-page .bottle-note {
+  margin: 34px 0 0;
+  font-family: "Coming Soon", cursive;
+  font-size: 15px;
+  color: var(--bt-soft);
+}
+
+@media (max-width: 480px) {
+  #bottle-page { padding: 28px 14px 64px; }
+  #bottle-page h1 { font-size: 28px; }
+  #bottle-page .bottle-grid { gap: 22px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bottle-page .polaroid { transition: none; }
+}
+
+
+/* ---------- The Contact page ---------- */
+
+#contact-page {
+  background-color: #F7F1E7;           /* same as the Gallery page */
+}
+
+#contact-page .contact-container {
+  width: min(92vw, 700px);
+  height: 66vh;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fffdf7;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+#contact-page iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+#contact-page .contact-note {
+  margin: 12px 0 40px;
+  font-size: 13px;
+  color: #99918A;
+}
+
+#contact-page .contact-note a {
+  color: #665F59;
+}
+
+/* ---------- The "i" guidebook ---------- */
+
+#bottle-page .bottle-info {
+  position: absolute;
+  top: 40px;
+  left: 30px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #99918A;
+  border-radius: 50%;
+  background: rgba(255, 253, 247, 0.85);
+  color: #665F59;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#bottle-guide {
+  position: fixed;
+  inset: 0;
+  margin: auto;                 /* centre the box */
+  width: min(90vw, 420px);
+  height: fit-content;
+  font-weight: normal;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 22px 24px 20px;
+  border: none;
+  border-radius: 16px;
+  background: #FFFDF7;
+  color: #665F59;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  text-align: left;
+  font-family: caveat, "Coming Soon", cursive;
+}
+#bottle-guide::backdrop { background: rgba(60, 50, 40, 0.45); }
+#bottle-guide h2 { margin: 0 0 6px; font-size: 22px; font-weight: normal; }
+#bottle-guide .bottle-guide-intro { font-weight: normal; margin: 0 0 16px; font-size: 15px; color: #99918A; }
+#bottle-guide .bottle-guide-item {
+  margin: 0 0 14px;
+  padding: 0 0 14px;
+  border-bottom: 1px dashed #E3DACB;
+}
+#bottle-guide .bottle-guide-item strong { display: block; margin: 0 0 4px; font-weight: normal; font-size: 17px; }
+#bottle-guide .bottle-guide-item span { font-weight: normal; font-size: 15px; line-height: 1.55; }
+#bottle-guide .bottle-guide-x {
+  float: right;
+  width: 32px;
+  height: 32px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  color: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+#bottle-guide .bottle-guide-done { display: block; margin: 4px auto 0; padding: 9px 26px; }
+
+/* room for the "i" button above the title */
+#bottle-page { padding-top: 64px; }

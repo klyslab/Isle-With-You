@@ -1,0 +1,369 @@
+/* Firefly Corner, as a scene inside index.html.
+   Everything is scoped to #support-page so it can't change your other pages. */
+
+#support-page {
+  --ff-sky-top: #0d1b2a;
+  --ff-sky-bottom: #1b3a4b;
+  --ff-text: #f3efe0;
+  --ff-soft: #c9d6df;
+  --ff-glow: #ffe98a;
+  --ff-card: rgba(13, 27, 42, 0.94);
+}
+
+/* Hide the whole stage when this scene isn't the active one */
+#support-page:not(.active) .ff-stage { display: none; }
+
+#support-page .ff-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  color: var(--ff-text);
+  background: linear-gradient(to bottom, var(--ff-sky-top), var(--ff-sky-bottom));
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* ---------- Ko-fi button: top right ---------- */
+#support-page .ff-kofi {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  color: var(--ff-glow) #b1c2e0;
+  box-shadow: 0 0 18px rgba(212, 193, 240);
+
+}
+#support-page .ff-kofi table { margin: 0; }
+
+/* ---------- Privacy "i" button: top left ---------- */
+#support-page .info-button {
+  position: absolute;
+  top: 55px;
+  right: 80px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--ff-glow);
+  border-radius: 50%;
+  background: rgba(13, 27, 42, 0.6);
+  color: var(--ff-glow);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(255, 209, 166);
+}
+/* ---------- Privacy dialog: always reachable, easy to close ---------- */
+#firefly-privacy-dialog {
+  max-height: 85vh;
+  overflow-y: auto;
+}
+#firefly-privacy-dialog .ff-privacy-x {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.12);
+  color: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+/* ---------- Centre content ---------- */
+#support-page .ff-center {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 0 20px;
+  pointer-events: none;   /* so clicks go through to the fireflies underneath */
+}
+#support-page .ff-center .ff-btn,
+#support-page .ff-center .back-button {
+  pointer-events: auto;   /* but the buttons stay clickable */
+}
+#support-page .ff-center h1 {
+  margin: 0;
+  font-size: 2.3rem;
+  font-weight: normal;
+  color: var(--ff-text);
+}
+#support-page .ff-subtitle {
+  max-width: 420px;
+  margin: 0 0 8px;
+  color: var(--ff-soft);
+  line-height: 1.5;
+}
+
+/* ---------- Buttons ---------- */
+#support-page .ff-btn {
+  background: var(--ff-glow);
+  color: #3a3000;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(168, 230, 224);
+}
+#support-page .ff-ghost {
+  background: transparent;
+  color: var(--ff-soft);
+  border: 1px solid var(--ff-soft);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+/* Back to Island: same glowing look as the Write button (only on this page) */
+#support-page .back-button {
+  background: var(--ff-glow);
+  color: #3a3000;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(200, 230, 160);
+}
+
+/* ---------- Messages under buttons ---------- */
+#support-page .ff-status {
+  min-height: 1.2em;
+  max-width: 360px;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--ff-soft);
+}
+#support-page .ff-send-status {
+  min-height: 1.2em;
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--ff-glow);
+}
+
+/* ---------- Fireflies ---------- */
+#support-page .ff-fireflies {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+#support-page .ff-fly {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--ff-glow);
+  box-shadow: 0 0 10px 4px rgba(255, 233, 138, 0.8),
+              0 0 26px 10px rgba(255, 233, 138, 0.35);
+  cursor: pointer;
+  pointer-events: auto;
+  animation:
+    ff-drift var(--dur) ease-in-out var(--delay) infinite alternate,
+    ff-glow 3s ease-in-out var(--delay) infinite;
+}
+#support-page .ff-fly.ff-new {
+  animation:
+    ff-appear 1.2s ease-out,
+    ff-drift var(--dur) ease-in-out var(--delay) infinite alternate,
+    ff-glow 3s ease-in-out var(--delay) infinite;
+}
+
+@keyframes ff-drift {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(var(--dx), var(--dy)); }
+}
+@keyframes ff-glow {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+@keyframes ff-appear {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ---------- Pop-ups ---------- */
+#support-page .ff-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+}
+#support-page .ff-modal.ff-hidden { display: none; }
+
+#support-page .ff-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--ff-card);
+  border: 1px solid rgba(255, 233, 138, 0.3);
+  border-radius: 16px;
+  padding: 22px;
+  text-align: left;
+}
+#support-page .ff-card h2 {
+  margin: 0 0 12px;
+  font-weight: normal;
+  color: var(--ff-text);
+}
+#support-page .ff-card textarea {
+  width: 100%;
+  height: auto;
+  resize: none;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ff-soft);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ff-text);
+  font-family: "LXGW WenKai TC", cursive;
+  font-weight: 400;
+  font-style: normal;
+  box-sizing: border-box;
+}
+#support-page .ff-counter {
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--ff-soft);
+  margin: 4px 0 8px;
+}
+#support-page .ff-note {
+  font-size: 0.85rem;
+  color: var(--ff-soft);
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+#support-page .ff-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+#support-page .ff-read-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0 0 18px;
+  color: var(--ff-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  #support-page .ff-center h1 { font-size: 1.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #support-page .ff-fly,
+  #support-page .ff-fly.ff-new { animation: none; opacity: 0.9; }
+}
+
+/* ---------- Three kinds of fireflies ---------- */
+#support-page {
+  --kind-thought: #a8c8f0;  --kind-thought-rgb: 168, 200, 240;   /* soft blue  */
+  --kind-words:   #ffe98a;  --kind-words-rgb:   255, 233, 138;   /* warm yellow */
+  --kind-wish:    #f7c5d5;  --kind-wish-rgb:    247, 197, 213;   /* soft pink  */
+}
+#support-page .ff-fly.ff-kind-thought { --fly: var(--kind-thought); --fly-rgb: var(--kind-thought-rgb); }
+#support-page .ff-fly.ff-kind-words   { --fly: var(--kind-words);   --fly-rgb: var(--kind-words-rgb); }
+#support-page .ff-fly.ff-kind-wish    { --fly: var(--kind-wish);    --fly-rgb: var(--kind-wish-rgb); }
+
+/* the three choices inside the writing box */
+#support-page .ff-kinds {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+#support-page .ff-kind-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--ff-text);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(201, 214, 223, 0.35);
+  border-radius: 12px;
+  cursor: pointer;
+}
+#support-page .ff-kind-btn .ff-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 8px 2px rgba(var(--dot-rgb), 0.7);
+}
+#support-page .ff-kind-btn.ff-kind-thought { --dot: var(--kind-thought); --dot-rgb: var(--kind-thought-rgb); }
+#support-page .ff-kind-btn.ff-kind-words   { --dot: var(--kind-words);   --dot-rgb: var(--kind-words-rgb); }
+#support-page .ff-kind-btn.ff-kind-wish    { --dot: var(--kind-wish);    --dot-rgb: var(--kind-wish-rgb); }
+#support-page .ff-kind-btn.ff-selected {
+  border-color: var(--dot);
+  background: rgba(var(--dot-rgb), 0.14);
+  box-shadow: 0 0 12px rgba(var(--dot-rgb), 0.35);
+}
+
+/* tiny label in the reading box + the colour legend on the page */
+#support-page .ff-read-kind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  color: var(--ff-soft);
+}
+#support-page .ff-read-kind .ff-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 8px 2px rgba(var(--dot-rgb), 0.7);
+}
+#support-page .ff-read-kind.ff-kind-thought { --dot: var(--kind-thought); --dot-rgb: var(--kind-thought-rgb); }
+#support-page .ff-read-kind.ff-kind-words   { --dot: var(--kind-words);   --dot-rgb: var(--kind-words-rgb); }
+#support-page .ff-read-kind.ff-kind-wish    { --dot: var(--kind-wish);    --dot-rgb: var(--kind-wish-rgb); }
+
+#support-page .ff-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  color: var(--ff-soft);
+}
+#support-page .ff-legend span { display: inline-flex; align-items: center; gap: 6px; }
+#support-page .ff-legend .ff-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 6px 2px rgba(var(--dot-rgb), 0.6);
+}
+#support-page .ff-legend .ff-kind-thought { --dot: var(--kind-thought); --dot-rgb: var(--kind-thought-rgb); }
+#support-page .ff-legend .ff-kind-words   { --dot: var(--kind-words);   --dot-rgb: var(--kind-words-rgb); }
+#support-page .ff-legend .ff-kind-wish    { --dot: var(--kind-wish);    --dot-rgb: var(--kind-wish-rgb); }

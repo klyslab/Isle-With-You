@@ -1,0 +1,732 @@
+@import url('https://fonts.googleapis.com/css2?family=Chewy&family=Comic+Relief:wght@700&family=Coming+Soon&family=LXGW+WenKai+TC&display=swap');
+
+/* Basic reset */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Website background */
+body {
+	min-height: 100vh;
+	font-family: 'Courier New',Courier, monospace, sans-serif;
+    font-weight: bold; 
+	background-color: #96DFFF;
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+
+	text-align: center;
+}
+
+/* Main title */
+h1 {
+	color: #050505;
+	font-size: 48px;
+	margin-bottom: 15px;
+}
+
+/* Tagline */
+p {
+	color: #050505;
+	font-size: 18px;
+}
+
+
+/* Scene layout */
+.scene {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    /* Hidden by default */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    /* Visibility is included so the fade-out stays visible
+       (it only switches to hidden once the fade has finished) */
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+/* Active scene */
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Pier background */
+#pier {
+    background-color: #96DFFF;
+    background-image: url('assets/backgrounds/pier.png');
+    background-size: cover;
+    background-position: center 35%;
+    background-repeat: no-repeat;
+    width: 100%;
+}
+
+
+/* Island background */
+#island {
+    background-color: #a0c6aa;
+}
+
+/* Button */
+button {
+    margin-top: 25px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 20px;
+    background-color: white;
+    color: #568DB8;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#tree {
+    width: 550px;
+    position: absolute;
+    bottom: 0;
+    right: 160px;
+    cursor: pointer;
+	z-index: 10;
+}
+
+#day_house {
+	width: 650px;
+	position: absolute;
+	bottom: 16px;
+	left: 35px;
+    cursor: pointer;
+	z-index: 3;
+}
+
+#glass_bottle {
+	width: 150px;
+	position: absolute;
+	bottom: 150px;
+	right: 65px;
+    cursor: pointer;
+	z-index: 5;
+}
+
+#island {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background-color: #96DFFF;
+}
+#flying-letter {
+    position: absolute;
+    width: 120px;
+    height: auto;
+    top: 18%;
+    right: 18%;
+    cursor: pointer;
+    z-index: 15;
+}
+
+/* Sky */
+#sky {
+    position: absolute;
+    width: 100%;
+    height: 150%;
+    object-fit: cover;
+    object-position: center;
+    top: -50px;
+    left: 0;
+    z-index: 1;
+}
+
+/* Island ground */
+#island-ground {
+    position: absolute;
+    height: auto;
+    width: 100%;
+    bottom: -270px;
+    left: 0;
+    z-index: 2;
+}
+
+#sunflower {
+    width: 180px;
+    position: absolute;
+    bottom: 60px;
+    left: 35%;
+    cursor: pointer;
+    z-index: 11;
+}
+#letter_leaves,
+#replies_leaves {
+    display: none;
+    position: absolute;
+    width: 250px;
+    top: 15%;
+    z-index: 20;
+    cursor: pointer;
+}
+
+#letter_leaves {
+    left: 30%;
+}
+
+#replies_leaves {
+    right: 30%;
+}
+
+#sunflower {
+    z-index: 30;
+    cursor: pointer;
+}
+
+/* Letter Page */
+
+#letter-page {
+    background: #F7F3EA;
+    overflow-y: auto;
+    padding: 40px 20px;
+}
+
+#add-letter {
+    margin-top: 40px;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 4px;
+    background: #DCE6E8;
+    color: #665F59;
+    font-family: "Coming Soon", cursive;
+    font-weight: bold;
+    font-style: normal;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#add-letter:hover {
+    background: #C9D9DC;
+    transform: translateY(-6px);
+}
+
+/* Write Letter Page */
+
+#write-page {
+    background: #F7F3EA;
+    overflow-y: auto;
+    padding: 40px 20px;
+}
+
+.letter-container {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+}
+
+.letter-container h1 {
+    color: #665F59;
+    font-size: 32px;
+    font-weight: normal;
+}
+
+.letter-subtitle {
+    color: #99918A;
+    margin-bottom: 35px;
+}
+
+.letter-paper {
+    background: #FFFEFA;
+    padding: 45px;
+    min-height: 420px;
+    text-align: left;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+}
+
+.letter-greeting {
+    color: #4b4946;
+    font-size: 18px;
+}
+
+#letter-content {
+    width: 100%;
+    min-height: 200px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    background: transparent;
+    color: #2d2b28;
+    font-family: "LXGW WenKai TC", cursive;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.8;
+}
+
+#letter-content::placeholder {
+    color: #B9B1A9;
+}
+
+.letter-signature {
+    color: #4b4946;
+    line-height: 1.8;
+}
+
+#send-letter {
+    margin-top: 25px;
+    padding: 12px 35px;
+    border: none;
+    background: #DCE6E8;
+    color: #665F59;
+    cursor: pointer;
+}
+
+.back-button {
+    display: block;
+    margin: 20px auto;
+    border-radius: 8px;
+    background: #E8EFE3;
+    color: #373633;
+    cursor: pointer;
+    font-family:'chewy', cursive;
+}
+
+#sticker-wall {
+    display: grid;
+    grid-template-columns: repeat(3, 180px);
+    gap: 20px;
+    justify-content: center;
+    margin: 30px auto;
+}
+
+.sticker-option {
+    width: 180px;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.sticker-option iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+#sticker-page {
+    background-color: #F7F1E7;
+    color: #75675D;
+}
+
+#sticker-page h1 {
+    color: #75675D;
+}
+
+#sticker-page p {
+    color: #9A897C;
+}
+.sticker-option {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+.letter-paper {
+    position: relative;
+    background-color: #FFFDF7;
+    width: 100%;
+    max-width: 700px;
+    min-height: 400px;
+    padding: 30px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+#letter-stickers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.letter-sticker {
+    position: absolute;
+    width: 90px;
+    height: auto;
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-over-drag: none;
+    z-index: 10;
+}
+.sticker-wrapper {
+    position: absolute;
+    width: 90px;
+    cursor: grab;
+    touch-action: none;
+    z-index: 10;
+}
+.sticker-wrapper:hover .delete-sticker,
+.sticker-wrapper:focus-within .delete-sticker {
+    display:block;
+}
+
+.sticker-wrapper .letter-sticker {
+    width: 100%;
+    height: auto;
+    display: block;
+    pointer-events: auto;
+    user-select:none;
+    -webkit-user-drag:none;
+}
+
+.delete-sticker {
+    position: absolute;
+    top: -16px;
+    right: -16px;
+    width: 22px;
+    height: 22px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: #D99A91;
+    color: white;
+    font-size: 20px;
+    line-height: 18px;
+    padding: 0;
+    cursor: pointer;
+    display: none;
+    pointer-events: auto;
+    z-index: 20;
+}
+
+.sticker-wrapper:hover .delete-sticker,
+.sticker-wrapper:focus-within .delete-sticker {
+    display: block;
+}
+#preview-paper {
+    position: relative;
+}
+
+#preview-content {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-height: 150px;
+}
+
+#preview-stickers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+#preview-page{
+    background-color: #F7F1E7;
+    color: #75675D;
+}
+#preview-page h1 {
+    color: #75675D;
+}
+#preview-page p {
+    color: #9A897C;
+}
+
+#genially-page {
+    background-color: #F7F1E7;
+}
+
+.genially-container {
+    width: 90%;
+    max-width: 1000px;
+    height: 75vh;
+    position: relative;
+}
+
+.genially-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    top: 10px;
+}
+
+.site-footer {
+    position: fixed;
+    bottom: 8px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: #5f7082;
+    z-index: 100;
+    pointer-events: none;
+    box-sizing: border-box;
+    font-family: "Coming Soon", cursive;
+    font-weight: bold;
+    font-style: normal;
+}
+
+
+#information-page {
+    background-color: #F7F1E7;
+    color: #75675D;
+}
+
+.guidebook-container {
+    width: min(100%, 850px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.guidebook-page {
+    width: min(92vw, calc(82vh * 148 / 210));
+    aspect-ratio: 148 / 210;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.18);
+}
+
+.guidebook-page img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.guidebook-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 50px;
+}
+#back-to-island {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    margin-top: 0;
+    z-index: 10;
+    font-family:'chewy', cursive;
+}
+#language-toggle {
+    position: absolute;
+    top: 75px;
+    right: 20px;
+    font-family:'chewy', cursive;
+    margin-top: 0;
+    z-index: 10;
+}
+/* =================================
+   ISLE WITH YOU - 3D COVER FLOW
+================================= */
+
+.guidebook-page.coverflow {
+    position: relative;
+    width: 100%;
+    max-width: 910px;
+    height: 460px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+    overflow: visible;
+}
+
+.cover-card {
+    position: absolute;
+    height: 100%;
+    width: auto;
+    max-width: 70%;
+    object-fit: contain;
+    border-radius: 8px;
+    transition: transform 0.5s ease,
+                opacity 0.5s ease,
+                filter 0.5s ease;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.16);
+}
+
+.center-card {
+    z-index: 3;
+    transform: translateX(0) rotateY(0deg) scale(1);
+}
+
+.side-card {
+    z-index: 2;
+    opacity: 0.65;
+    filter: brightness(0.85);
+    pointer-events: none;
+}
+
+.left-card {
+    transform: translateX(-65%) scale(0.78);
+}
+
+.right-card {
+    transform: translateX(65%) scale(0.78);
+}
+
+.side-card[hidden] {
+    display: none;
+}
+
+/* Centre card movement */
+
+.center-card.slide-next {
+    animation: slideNext 0.35s ease;
+}
+
+.center-card.slide-prev {
+    animation: slidePrev 0.35s ease;
+}
+
+@keyframes slideNext {
+    0% {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-35%) scale(0.8);
+        opacity: 0;
+    }
+}
+
+@keyframes slidePrev {
+    0% {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(35%) scale(0.8);
+        opacity: 0;
+    }
+}
+
+.guidebook-navigation button {
+    min-width: 140px;
+}
+
+/* ---- Bigger cover flow, box fits the page ---- */
+.guidebook-page.coverflow {
+    height: min(78vh, 760px);   
+    box-shadow: none;           
+}
+
+.guidebook-page .cover-card {
+    height: 100%;
+    width: auto;
+    max-width: none;
+    aspect-ratio: 148 / 210;
+    object-fit: cover;
+}
+
+.left-card  { transform: translateX(-85%) scale(0.78); }
+.right-card { transform: translateX(85%) scale(0.78); }
+
+#magnifier-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    margin-top: 0;
+    z-index: 10;
+}
+
+#magnifier-toggle.on {
+    background-color: #e4cdb9;
+    color: white;
+}
+
+#magnifier-lens {
+    position: fixed;
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    pointer-events: none;
+    display: none;
+    z-index: 50;
+}
+#language-toggle {
+    background: #D8EDE6;
+    color: #665F59;
+}
+
+#language-toggle[data-lang="zh"] {
+    background: #F6E6E1;
+}
+
+#guidebook-image.magnify {
+    cursor: zoom-in;
+    touch-action: none;
+}
+@media (max-width: 640px) {
+    #sticker-wall {
+        grid-template-columns: repeat(auto-fit, minmax(110px, 150px));
+        gap: 14px;
+        padding: 0 16px;
+    }
+    .sticker-option {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+}
+/* Island: swipe sideways on phones */
+#island-world {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 800px) {
+    #island {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    #island::-webkit-scrollbar {
+        display: none;
+    }
+
+    #island-world {
+        flex: none;
+        align-self: flex-start;
+        width: 1440px;
+    }
+}
+/* Guidebook: fit phone screens */
+@media (max-width: 800px) {
+    #information-page {
+        overflow: hidden;
+    }
+
+    .guidebook-page.coverflow {
+        height: min(70vh, calc(92vw * 210 / 148), 760px);
+    }
+
+    .guidebook-navigation {
+        flex-wrap: wrap;
+        row-gap: 8px;
+        padding: 0 10px;
+        margin-bottom: 70px;
+    }
+
+    .guidebook-navigation button {
+        min-width: 0;
+        margin-bottom: 0;
+        padding: 10px 14px;
+        font-size: 15px;
+    }
+
+    #back-to-island,
+    #magnifier-toggle,
+    #language-toggle {
+        position: static;
+    }
+}
