@@ -291,7 +291,7 @@ try {
 let totalPages = GUIDEBOOK_PAGES[guidebookLanguage] || GUIDEBOOK_PAGES.en;
 
 function pagePath(pageNumber) {
-    const folder = guidebookLanguage === "zh" ? "assets/information/zh/" : "assets/information/";
+    const folder = guidebookLanguage === "zh" ? "assets/information/ZH/" : "assets/information/";
     return folder + "page-" + pageNumber + ".png";
 }
 
