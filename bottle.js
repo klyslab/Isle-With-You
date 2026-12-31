@@ -23,7 +23,7 @@ const BOTTLE_GUIDE_ITEMS = [
   { title: 'Chalkboard',     about: 'to visit the classroom chalkboard, where the Isle Keeper leaves updates and a daily homework list.' },
   { title: 'Firefly Corner', about: 'to visit the Firefly Corner, where you can write a few kind words and send them as a firefly.' },
   { title: 'Contact',        about: 'to contact the Isle Keeper directly.' },
-  { title: 'Little happiness', about: 'to find happiness in small things' }
+  { title: 'Little happiness', about: 'to find happiness in the small things' }
 ];
 
 /* The tiles.
