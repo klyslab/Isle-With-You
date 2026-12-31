@@ -37,7 +37,7 @@ const BOTTLE_GUIDE_ITEMS = [
    names to the drawings you want. */
 const BOTTLE_TILES = [
   { title: 'Poo-Diary',      image: 'assets/polaroid/shit_happy.png', url: 'https://klyslab.github.io/Poo-Diary/' },
-  { title: 'Chalkboard',     image: 'assets/polaroid/chalkboard.png',      fn: 'openChalkboard' },
+  { title: 'Chalkboard',     image: 'assets/polaroid/chalk.png',      fn: 'openChalkboard' },
   { title: 'Firefly Corner', image: 'assets/polaroid/fire.png',      fn: 'openSupportPage' },
   { title: 'Contact',        image: 'assets/polaroid/contact.png',    fn: 'openContact' },
   { title: 'Little happiness', image: 'assets/polaroid/little.png', url: 'https://klyslab.github.io/Little-happiness/'}
