@@ -163,7 +163,7 @@ function addChalkFilter() {
 }
 
 // ---------- Updates list and old-letter pop-up ----------
-// The updates themselves live in chalkboard-content.js
+// The updates come from the Keeper desk (Supabase). chalkboard-content.js is the backup.
 
 let cbLastUpdateButton = null;
 let cbOpenIndex = null;   // which update the open letter shows
@@ -230,7 +230,7 @@ function renderChalkboardUpdates() {
     list.textContent = "";
 
     // chalkboard-content.js was not loaded: say so, instead of failing silently
-    if (typeof CHALKBOARD_UPDATES === "undefined") {
+    if (cbBackupMissing && cbLoadFailed) {
         console.warn("Chalkboard: chalkboard-content.js was not found. Put it in the same folder as index.html.");
         const note = document.createElement("p");
         note.className = "cb-updates-missing";
@@ -240,7 +240,7 @@ function renderChalkboardUpdates() {
         return;
     }
 
-    const updates = CHALKBOARD_UPDATES;
+    const updates = cbUpdates;
     panel.hidden = updates.length === 0;   // nothing to show: hide the whole area
 
     updates.forEach(function (update, index) {
@@ -273,7 +273,7 @@ function renderChalkboardUpdates() {
 
 // Writes one update into the letter (in the current language)
 function fillChalkboardLetter(index) {
-    const update = CHALKBOARD_UPDATES[index];
+    const update = cbUpdates[index];
     if (!update) return;
 
     document.getElementById("cb-letter-date").textContent = formatUpdateDate(update);
@@ -292,7 +292,7 @@ function fillChalkboardLetter(index) {
 }
 
 function openChalkboardLetter(index, fromButton) {
-    if (!CHALKBOARD_UPDATES[index]) return;
+    if (!cbUpdates[index]) return;
     cbOpenIndex = index;
     fillChalkboardLetter(index);
 
@@ -337,4 +337,4 @@ document.addEventListener("keydown", function (event) {
 addChalkFilter();
 addChalkboardLanguageButton();
 applyChalkboardLanguage();   // also writes the date and the updates (the backup list first)
-loadChalkboardUpdates();    
+loadChalkboardUpdates();     // then the Keeper desk's updates 
