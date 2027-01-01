@@ -97,7 +97,7 @@ function ffCountChars(text) {
 /* ---------- Fireflies on the screen ---------- */
 
 // isRemote = true for fireflies loaded from Supabase (they get refreshed each visit)
-function ffCreate(text, kind, isNew, isRemote) {
+function ffCreate(text, kind, isNew, isRemote, fromKeeper) {
   const box = document.getElementById('ff-fireflies');
   if (!box) return;
 
@@ -114,21 +114,25 @@ function ffCreate(text, kind, isNew, isRemote) {
   fly.style.setProperty('--dur', ffRandom(5, 10) + 's');
   fly.style.setProperty('--delay', ffRandom(0, 3) + 's');
 
-  fly.addEventListener('click', () => ffOpenRead(text, kind));
+  fly.addEventListener('click', () => ffOpenRead(text, kind, fromKeeper));
   box.appendChild(fly);
 }
 
 async function ffLoadApproved() {
   ffSetStatus('Looking for fireflies...');
   try {
-    const rows = await ffRequest(
-      'fireflies?select=id,message,kind&status=eq.approved&order=created_at.desc&limit=' + FF_MAX_SHOWN,
-      { method: 'GET' }
-    );
+    const list = '&status=eq.approved&order=created_at.desc&limit=' + FF_MAX_SHOWN;
+    let rows;
+    try {
+      rows = await ffRequest('fireflies?select=id,message,kind,from_keeper' + list, { method: 'GET' });
+    } catch (firstError) {
+      // If the from_keeper column is not there yet, load without it so nothing disappears
+      rows = await ffRequest('fireflies?select=id,message,kind' + list, { method: 'GET' });
+    }
 
     // Replace the old loaded fireflies with the fresh list
     document.querySelectorAll('#ff-fireflies .ff-remote').forEach(el => el.remove());
-    (Array.isArray(rows) ? rows : []).forEach(row => ffCreate(row.message, row.kind, false, true));
+    (Array.isArray(rows) ? rows : []).forEach(row => ffCreate(row.message, row.kind, false, true, row.from_keeper === true));
 
     const ownCount = document.querySelectorAll('#ff-fireflies .ff-fly:not(.ff-remote)').length;
     ffSetStatus((rows && rows.length) || ownCount ? '' : 'No fireflies yet. Be the first ♡');
@@ -163,7 +167,7 @@ function ffChooseKind(kind) {
   if (input) input.placeholder = (FF_KINDS[kind] || FF_KINDS.words).placeholder;
 }
 
-function ffOpenRead(text, kind) {
+function ffOpenRead(text, kind, fromKeeper) {
   if (!FF_KINDS[kind]) kind = 'words';
   const tag = document.getElementById('ff-read-kind');
   if (tag) {
@@ -175,6 +179,11 @@ function ffOpenRead(text, kind) {
     tag.appendChild(document.createTextNode(FF_KINDS[kind].short));
   }
   document.getElementById('ff-read-text').textContent = text;   // plain text only (safe)
+  const from = document.getElementById('ff-read-from');
+  if (from) {
+    from.textContent = fromKeeper ? '\u2014 Isle Keeper' : '';
+    from.hidden = !fromKeeper;
+  }
   document.getElementById('ff-read-modal').classList.remove('ff-hidden');
 }
 function ffCloseRead() {
@@ -393,6 +402,15 @@ async function ffSend() {
     tag.id = 'ff-read-kind';
     tag.className = 'ff-read-kind';
     readText.insertAdjacentElement('beforebegin', tag);
+  }
+
+  // "— Isle Keeper" under the words of a firefly written from the Keeper desk
+  if (!document.getElementById('ff-read-from')) {
+    const from = document.createElement('p');
+    from.id = 'ff-read-from';
+    from.className = 'ff-read-from';
+    from.hidden = true;
+    readText.insertAdjacentElement('afterend', from);
   }
 
   // A small colour guide under the Write button
